@@ -1,0 +1,46 @@
+{
+  "name": "scamlens",
+  "version": "1.0.0",
+  "description": "ScamLens - AI Scam Detector",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "keywords": [
+    "scamlens",
+    "scam-detection",
+    "cybersecurity",
+    "phishing-detection"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.0.0",
+    "png-to-ico": "^3.0.2",
+    "tesseract.js": "^7.0.0"
+  },
+  "build": {
+    "appId": "com.scamlens.desktop",
+    "productName": "ScamLens",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!release/**/*",
+      "!app-backup.js"
+    ],
+    "win": {
+  "target": "nsis",
+  "icon": "icons/icon.ico"
+},
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

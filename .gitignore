@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Electron build output
+release/
+dist/
+
+# Private backup
+app-backup.js
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="ScamLens helps assess suspicious messages, emails, screenshots and links.">
+  <title>ScamLens — Think Before You Trust</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient a"></div>
+  <div class="ambient b"></div>
+  <div class="ambient c"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ScamLens home">
+      <span class="mark">S</span><span>Scam<span class="accent">Lens</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#how">How it works</a>
+      <a href="#safety">Safety guide</a>
+    </nav>
+    <button id="theme" class="icon" type="button" aria-label="Toggle theme">◐</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> PERSONAL DIGITAL SAFETY CHECK</div>
+      <h1>Pause. Check.<br><span>Then trust.</span></h1>
+      <p>Check suspicious messages and links before you click, reply, share information or send money.</p>
+      <div class="trust">
+        <span>✓ Runs in your browser</span>
+        <span>✓ No account required</span>
+        <span>✓ Text stays on this device</span>
+      </div>
+    </section>
+
+    <section class="panel workspace">
+      <div class="heading">
+        <div><div class="eyebrow">SCAM ANALYSIS</div><h2>What would you like to check?</h2></div>
+        <span class="pill"><span class="live-dot"></span> Local analysis</span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" type="button" data-mode="text">Message / Email</button>
+        <button class="tab" type="button" data-mode="url">Website link</button>
+      </div>
+
+      <form id="form">
+        <label id="inputLabel" for="content">Paste the message or email you received</label>
+        <textarea id="content" maxlength="12000" rows="7" placeholder="Example: Congratulations! You have won a prize. Verify your account immediately at ..."></textarea>
+        <div class="meta">
+          <span id="hint">Remove passwords, verification codes and personal information before checking.</span>
+          <span id="count">0 / 12000</span>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">Analyze now <span aria-hidden="true">↗</span></button>
+          <button class="secondary" id="clear" type="button">Clear</button>
+        </div>
+      </form>
+
+      <div class="upload" role="button" tabindex="0" aria-label="Drag and drop a screenshot here, or choose an image">
+        <div class="uploadIcon" aria-hidden="true">▧</div>
+        <div class="uploadText">
+          <b>Drop your screenshot here</b>
+          <span>Drag and drop a PNG, JPG or WebP image, or browse your device. OCR uses an open-source library loaded from a CDN.</span>
+        </div>
+        <label class="uploadButton" for="image">Browse files</label>
+        <input id="image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <div class="drop-hint">RELEASE TO ANALYZE</div>
+      </div>
+      <div id="imageStatus" class="status" aria-live="polite"></div>
+    </section>
+
+    <section id="results" class="panel results hidden" aria-live="polite">
+      <div class="heading">
+        <div><div class="eyebrow">ASSESSMENT COMPLETE</div><h2>Safety assessment</h2></div>
+        <span id="badge" class="risk">REVIEW</span>
+      </div>
+      <div class="score">
+        <div><small>Risk indicator</small><strong id="score">—</strong></div>
+        <div class="meter"><span id="fill"></span></div>
+      </div>
+      <p id="summary" class="summary"></p>
+      <h3>Signals found</h3>
+      <ul id="findings"></ul>
+      <div class="next"><h3>Safer next steps</h3><ul id="steps"></ul></div>
+      <p class="disclaimer">This is a preliminary, rule-based assessment—not a guarantee. A low score does not prove content is safe. Verify important requests through an official channel you find independently.</p>
+      <div class="actions">
+        <button id="copy" class="secondary" type="button">Copy report</button>
+        <button id="new" class="primary" type="button">New check</button>
+      </div>
+    </section>
+
+    <section class="features" id="how">
+      <article class="panel"><b class="featureIcon">⌕</b><h3>Check warning signs</h3><p>Look for urgency, impersonation language, suspicious requests and risky link patterns.</p></article>
+      <article class="panel"><b class="featureIcon">◈</b><h3>Understand the result</h3><p>See which signals were detected and why they may deserve attention.</p></article>
+      <article class="panel"><b class="featureIcon">⛨</b><h3>Stay in control</h3><p>Analysis runs locally in your browser. You decide what to do next.</p></article>
+    </section>
+
+    <section class="panel safety" id="safety">
+      <div class="eyebrow">A SIMPLE RULE</div>
+      <h2>When in doubt, verify independently.</h2>
+      <p>Do not open unexpected links, share one-time passwords, install remote-access apps at a stranger's request, or send money under pressure. Contact the organization using a phone number or website you already know is genuine.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#"><span class="mark">S</span>Scam<span class="accent">Lens</span></a>
+    <span>Built to encourage safer decisions online.</span>
+    <span>ScamLens is an aid, not a security guarantee.</span>
+  </footer>
+  <script src="./vendor/tesseract/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
